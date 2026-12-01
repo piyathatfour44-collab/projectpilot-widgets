@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#18181B;width:1200px;padding:28px}
+h1{font-size:28px;margin:0 0 4px}.sub{color:#71717A;font-size:15px;margin-bottom:18px}
+.row{display:flex;align-items:stretch}.col{display:flex;flex-direction:column;gap:8px}
+.src{border:1px solid #E4E4E7;border-radius:10px;padding:8px 10px;font-size:13.5px;background:#FAFAFA}.src b{display:block;font-size:14px}.src span{color:#71717A;font-size:12px}
+.arr{width:34px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#A1A1AA}
+.box{border-radius:14px;padding:14px}.P{background:#EFF6FF;border:1.5px solid #93C5FD}.D{background:#FDF4FF;border:1.5px solid #E9A8F5}
+.box h2{font-size:17px;margin:0 0 8px}.tag{display:inline-block;color:#fff;border-radius:7px;padding:2px 8px;font-size:13px;margin-right:6px}
+.P .tag{background:#2563EB}.D .tag{background:#A21CAF}
+ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.6}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff}td,th{border:1px solid #E4E4E7;padding:4px 6px;text-align:center}th{background:#F4F4F5}td:first-child{text-align:left}
+.ok{background:#DCFCE7;color:#166534;font-weight:700}.sh{background:#FEE2E2;color:#991B1B;font-weight:700}.ti{background:#FEF3C7;color:#92400E;font-weight:700}
+.kpis{display:flex;gap:8px;margin-bottom:8px}.k{flex:1;background:#fff;border:1px solid #E4E4E7;border-radius:10px;padding:8px}.k .v{font-size:20px;font-weight:800}.k .l{font-size:11.5px;color:#71717A}
+.bars .b{display:flex;align-items:center;gap:6px;font-size:12px;margin:4px 0}.bars .l{width:56px}.tr{flex:1;height:14px;background:#F4F4F5;border-radius:4px}.f{height:100%;border-radius:4px}
+</style></head><body>
+<h1>Planning data + Team dashboard</h1>
+<div class="sub">Real data in → plan checks which delivery round will be short → dashboard shows each team's defect, downtime and performance.</div>
+<div class="row">
+<div class="col" style="width:230px">
+<div class="src"><b>📥 Customer order</b><span>daily / per delivery round</span></div>
+<div class="src"><b>🏭 Production output</b><span>actual pcs from the machine</span></div>
+<div class="src"><b>📦 Stock (Logistics)</b><span>FG on hand, pallets</span></div>
+<div class="src"><b>❌ Defect</b><span>pcs + reason, by team</span></div>
+<div class="src"><b>⛔ Machine downtime</b><span>minutes + reason, by team</span></div>
+<div class="src"><b>📅 Manpower calendar</b><span>team on duty, leave, absence</span></div>
+</div>
+<div class="arr">→</div>
+<div class="box P" style="flex:1"><h2><span class="tag">C1</span>Planning</h2>
+<ul><li>Stock + planned output − order = balance per round</li><li>Flags the first round that goes short</li><li>Output plan uses line CT (Yamazumi), changeover time, and who is on duty</li></ul>
+<table style="margin-top:10px"><tr><th>Round</th><th>Order</th><th>Stock+plan</th><th>Balance</th></tr>
+<tr><td>2 Jan AM</td><td>800</td><td>1,500</td><td class="ok">+700</td></tr>
+<tr><td>2 Jan PM</td><td>600</td><td>900</td><td class="ok">+300</td></tr>
+<tr><td>3 Jan AM</td><td>900</td><td>1,000</td><td class="ti">+100</td></tr>
+<tr><td>3 Jan PM</td><td>700</td><td>400</td><td class="sh">−300 SHORT</td></tr></table>
+<div style="font-size:12.5px;margin-top:6px;color:#1E40AF">→ Action: add OT on 2 Jan or move model change later</div></div>
+<div class="arr">→</div>
+<div class="box D" style="flex:1.15"><h2><span class="tag">C2</span>Team dashboard</h2>
+<div class="kpis"><div class="k"><div class="v">2.1%</div><div class="l">Defect · Team A</div></div><div class="k"><div class="v">95 min</div><div class="l">Downtime · Team A</div></div><div class="k"><div class="v">92%</div><div class="l">Performance · Team A</div></div></div>
+<table><tr><th>Team</th><th>Defect %</th><th>Downtime min</th><th>Performance %</th></tr>
+<tr><td>Team A</td><td class="ok">2.1</td><td class="ti">95</td><td class="ok">92</td></tr>
+<tr><td>Team B</td><td class="sh">4.8</td><td class="ok">40</td><td class="ti">86</td></tr>
+<tr><td>Team C</td><td class="ok">1.7</td><td class="sh">180</td><td class="sh">78</td></tr></table>
+<div style="font-size:12px;color:#52525B;margin-top:6px">Performance = actual output ÷ (run time ÷ line CT). Filter by line, month, model. Top defect + downtime reasons shown as bars.</div></div>
+</div>
+</body></html>
