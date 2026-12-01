@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#18181B;width:1200px;padding:28px}
+h1{font-size:28px;margin:0 0 4px}.sub{color:#71717A;font-size:15px;margin-bottom:18px}
+.grid{display:flex;gap:20px}.card{border:1px solid #E4E4E7;border-radius:14px;padding:16px}
+.card h2{font-size:16px;margin:0 0 10px}.f{background:#F4F4F5;border-radius:10px;padding:12px;font-size:14.5px;line-height:1.75}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border:1px solid #E4E4E7;padding:7px 8px;text-align:center}th{background:#F4F4F5}td:first-child,th:first-child{text-align:left}
+.g{background:#DCFCE7;color:#166534;font-weight:700}.y{background:#FEF3C7;color:#92400E;font-weight:700}.r{background:#FEE2E2;color:#991B1B;font-weight:700}
+.leg{display:flex;gap:14px;font-size:13px;margin-top:10px}.leg span{padding:2px 8px;border-radius:6px}
+.bars{margin-top:6px}.b{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}.b .l{width:118px}.track{flex:1;height:20px;background:#F4F4F5;border-radius:6px;position:relative}
+.fill{height:100%;border-radius:6px}.hund{position:absolute;top:-4px;bottom:-4px;border-left:2.5px dashed #DC2626}
+.out{display:flex;gap:10px;margin-top:16px}.o{flex:1;background:#18181B;color:#fff;border-radius:10px;padding:10px 12px;font-size:13.5px}.o b{display:block;font-size:14px}
+</style></head><body>
+<h1>People utilization · is each person loaded 100%?</h1>
+<div class="sub">Each person's seconds per piece come from the Yamazumi. Multiply by volume, compare with the time that person has.</div>
+<div class="grid">
+<div class="card" style="flex:.85"><h2>The rule</h2><div class="f">
+<b>Load</b> = Σ (person's seconds per piece × volume) for every model they run<br>
+<b>Available</b> = working days × hours per shift × 3600 × efficiency<br>
+<b>Utilization %</b> = Load ÷ Available<br><br>
+Example, Assembly A, Jan:<br>
+Model X: 30 s × 18,000 pcs = 150 h<br>Model Y: 25 s × 9,000 pcs = 62.5 h<br>
+Load 212.5 h ÷ Available 180 h = <b style="color:#991B1B">118%</b><br>
+→ need <b>1.2 people</b> on this position → <b>+1 person</b> per shift</div>
+<div class="bars">
+<div class="b"><span class="l">Prep</span><div class="track"><div class="fill" style="width:62%;background:#16A34A"></div><div class="hund" style="left:80%"></div></div><span>78%</span></div>
+<div class="b"><span class="l">Injection unload</span><div class="track"><div class="fill" style="width:76%;background:#D97706"></div><div class="hund" style="left:80%"></div></div><span>95%</span></div>
+<div class="b"><span class="l">Assembly A</span><div class="track"><div class="fill" style="width:94%;background:#DC2626"></div><div class="hund" style="left:80%"></div></div><span>118%</span></div>
+<div class="b"><span class="l">Trimming</span><div class="track"><div class="fill" style="width:48%;background:#16A34A"></div><div class="hund" style="left:80%"></div></div><span>60%</span></div>
+<div style="font-size:12px;color:#DC2626">red dashed line = 100%</div></div>
+</div>
+<div class="card" style="flex:1.15"><h2>Monthly view (per position, per line)</h2>
+<table><tr><th>Position</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>People needed (May)</th></tr>
+<tr><td>Prep</td><td class="g">78%</td><td class="g">72%</td><td class="g">80%</td><td class="y">92%</td><td class="g">85%</td><td>1</td></tr>
+<tr><td>Injection unload</td><td class="y">95%</td><td class="y">90%</td><td class="r">104%</td><td class="r">112%</td><td class="y">98%</td><td>1</td></tr>
+<tr><td>Assembly A</td><td class="r">118%</td><td class="r">110%</td><td class="r">125%</td><td class="r">131%</td><td class="r">120%</td><td><b>2 (+1)</b></td></tr>
+<tr><td>Assembly B</td><td class="g">70%</td><td class="g">66%</td><td class="g">75%</td><td class="g">79%</td><td class="g">72%</td><td>1</td></tr>
+<tr><td>Trimming</td><td class="g">60%</td><td class="g">58%</td><td class="g">64%</td><td class="g">70%</td><td class="g">62%</td><td>1</td></tr>
+<tr><th>Line total</th><th>5 → 6</th><th>5 → 6</th><th>5 → 7</th><th>5 → 7</th><th>5 → 6</th><th>× 2 shifts × 3 teams</th></tr></table>
+<div class="leg"><span class="g">under 90% · OK</span><span class="y">90–100% · tight</span><span class="r">over 100% · need people</span></div>
+<div style="font-size:13px;color:#52525B;margin-top:10px">Months come from the 5-month forecast. “5 → 6” = people we have → people we need.</div>
+</div></div>
+<div class="out"><div class="o"><b>→ Who is overloaded</b>red cells, by month</div><div class="o"><b>→ Extra people</b>round up (load ÷ available) − people now</div><div class="o"><b>→ Who has spare time</b>green: can share a step (e.g. Trimming helps Assembly A)</div><div class="o"><b>→ Management report</b>people needed per month</div></div>
+</body></html>
