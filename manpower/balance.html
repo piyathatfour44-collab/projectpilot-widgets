@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#18181B;width:1200px;padding:28px}
+h1{font-size:26px;margin:0 0 4px}.sub{color:#71717A;font-size:15px;margin-bottom:18px}
+.grid{display:flex;gap:22px}.card{flex:1;border:1px solid #E4E4E7;border-radius:14px;padding:16px}
+.card h2{font-size:16px;margin:0 0 10px}.f{background:#F4F4F5;border-radius:10px;padding:12px;font-size:15px;line-height:1.7}
+.chart{position:relative;height:260px;display:flex;align-items:flex-end;gap:26px;padding:0 20px 30px 20px;border-bottom:2px solid #18181B}
+.ct{position:absolute;left:0;right:0;border-top:2.5px dashed #DC2626;bottom:calc(30px + 200px)}.ct span{position:absolute;right:0;top:-22px;color:#DC2626;font-weight:700;font-size:13px}
+.col{flex:1;display:flex;flex-direction:column-reverse}.seg{color:#fff;font-size:12px;padding:4px 6px;border-top:1px solid #fff}
+.lab{position:absolute;bottom:4px;font-size:13px;font-weight:700}
+.p{background:#71717A}.i{background:#2563EB}.a{background:#16A34A}.t{background:#D97706}
+.leg{display:flex;gap:14px;font-size:13px;margin-top:10px}.leg span{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style></head><body>
+<h1>How the manpower number is found (example)</h1>
+<div class="sub">Machine cycle time is the pace. Each person's work per piece must fit under it.</div>
+<div class="grid">
+<div class="card" style="flex:.8"><h2>The rule</h2><div class="f">
+<b>People per shift</b> = total manual work time per piece ÷ machine cycle time (round up)<br><br>
+Example: steps add up to <b>150 s</b>, machine CT = <b>60 s</b><br>→ 150 ÷ 60 = 2.5 → <b>3 people</b><br><br>
+<b>Headcount</b> = people per shift × 2 shifts × 3 teams<br><br>
+<b>Capacity per month</b> = working hours × 3600 ÷ CT × yield × line efficiency</div></div>
+<div class="card"><h2>Steps split across people (line balancing)</h2>
+<div class="chart"><div class="ct"><span>Machine CT 60 s</span></div>
+<div class="col" style="position:relative"><div class="seg p" style="height:60px">Prep 18s</div><div class="seg i" style="height:120px">Unload + check 36s</div></div>
+<div class="col"><div class="seg a" style="height:100px">Assembly A 30s</div><div class="seg a" style="height:93px">Assembly B 28s</div></div>
+<div class="col"><div class="seg t" style="height:87px">Trimming 26s</div><div class="seg p" style="height:40px">Pack 12s</div></div>
+</div>
+<div style="display:flex;justify-content:space-around;font-weight:700;font-size:13px;margin-top:6px"><span>Person 1 · 54 s</span><span>Person 2 · 58 s</span><span>Person 3 · 38 s</span></div>
+<div class="leg"><div><span class="p"></span>Prep (indirect)</div><div><span class="i"></span>Injection</div><div><span class="a"></span>Assembly</div><div><span class="t"></span>Trimming</div></div>
+</div></div></body></html>

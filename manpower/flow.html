@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#18181B;width:1200px;padding:28px}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:-.02em}.sub{color:#71717A;font-size:15px;margin-bottom:20px}
+.master{border:2px dashed #A1A1AA;border-radius:14px;padding:12px 16px;background:#FAFAFA;margin-bottom:18px}
+.master b{font-size:13px;letter-spacing:.08em;color:#52525B}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{background:#fff;border:1px solid #D4D4D8;border-radius:999px;padding:6px 12px;font-size:13.5px}
+.lane{border-radius:16px;padding:16px;margin-bottom:14px}
+.A{background:#EFF6FF;border:1.5px solid #93C5FD}.B{background:#F0FDF4;border:1.5px solid #86EFAC}
+.lh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.tag{font-weight:800;color:#fff;border-radius:8px;padding:4px 10px;font-size:14px}
+.A .tag{background:#2563EB}.B .tag{background:#16A34A}.lh span{font-size:19px;font-weight:700}.lh i{color:#52525B;font-size:14px;font-style:normal}
+.row{display:flex;align-items:stretch;gap:0}
+.step{flex:1;background:#fff;border:1px solid #E4E4E7;border-radius:12px;padding:10px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.step .n{font-size:12px;font-weight:800;color:#71717A}.step .t{font-size:15px;font-weight:700;margin:2px 0 5px}.step ul{margin:0;padding-left:16px;font-size:12.5px;color:#3F3F46;line-height:1.45}
+.arr{width:26px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#A1A1AA}
+.out{margin-top:10px;display:flex;gap:10px}.o{background:#18181B;color:#fff;border-radius:10px;padding:8px 12px;font-size:13.5px}
+.hand{display:flex;justify-content:center;margin:-4px 0 10px}.hand div{background:#FEF3C7;border:1px solid #FCD34D;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600}
+.loop{font-size:12.5px;color:#1E40AF;margin-top:8px}
+</style></head><body>
+<h1>Manpower Calculator – rough flow v0.1</h1>
+<div class="sub">Two modules on one shared master. Module A answers “can this new model run, and how many people?”. Module B answers “how many people and what plan, month by month and day by day?”.</div>
+<div class="master"><b>MASTER DATA · set up once, updated over time</b><div class="chips">
+<div class="chip">🏭 Lines + capability (glass size, process)</div><div class="chip">⏱️ Standard cycle time / yield by part type</div>
+<div class="chip">🧩 Work-step library (Prep · Injection · Assembly · Trimming)</div><div class="chip">👥 Shift pattern: 3 teams · 2 shifts · 4 on / 2 off</div>
+<div class="chip">📦 Pallets + storage area</div><div class="chip">📅 Calendar / holidays</div></div></div>
+
+<div class="lane A"><div class="lh"><div class="tag">A</div><span>New Model · Development stage</span><i>estimate first, then actual</i></div>
+<div class="row">
+<div class="step"><div class="n">A1</div><div class="t">Input model</div><ul><li>Model, glass size</li><li>Parts: injection / assembly</li><li>Volume per month</li><li>First sample, mass start, trial dates</li></ul></div><div class="arr">→</div>
+<div class="step"><div class="n">A2</div><div class="t">Capability check</div><ul><li>Which lines can run this glass?</li><li>Result: ✅ / ❌ per line</li></ul></div><div class="arr">→</div>
+<div class="step"><div class="n">A3</div><div class="t">Estimate CT + yield</div><ul><li>From master (similar parts)</li><li>Or type in by hand if no data</li></ul></div><div class="arr">→</div>
+<div class="step"><div class="n">A4</div><div class="t">Capacity check</div><ul><li>Load vs available hours per line</li><li>From mass start onward</li><li>Result: OK / short</li></ul></div><div class="arr">→</div>
+<div class="step"><div class="n">A5</div><div class="t">Manpower estimate</div><ul><li>People per shift by area</li><li>Prep · Injection · Assembly · Trimming</li><li>× 3 teams = headcount</li></ul></div><div class="arr">→</div>
+<div class="step"><div class="n">A6</div><div class="t">Actual after develop</div><ul><li>Enter real work steps + times</li><li>Auto split steps per person</li><li>Estimate vs actual</li></ul></div>
+</div>
+<div class="out"><div class="o">📄 Model estimate sheet</div><div class="o">✅ Go / ❌ No-go per line</div><div class="o">👥 Headcount per model</div></div>
+<div class="loop">↺ Actual results from A6 update the master, so the next estimate is more accurate.</div></div>
+
+<div class="hand"><div>⬇ Mass start date reached: model moves to Module B</div></div>
+
+<div class="lane B"><div class="lh"><div class="tag">B</div><span>Mass Production · monthly + daily</span><i>forecast driven</i></div>
+<div class="row">
+<div class="step"><div class="n">B1</div><div class="t">Forecast input</div><ul><li>Monthly forecast, 5 months ahead</li><li>Daily schedule for next month (end of month)</li></ul></div><div class="arr">→</div>
+<div class="step"><div class="n">B2</div><div class="t">Monthly capacity</div><ul><li>Load vs capacity per line, per month</li><li>Warn when a month is short</li></ul></div><div class="arr">→</div>
+<div class="step"><div class="n">B3</div><div class="t">Monthly manpower</div><ul><li>People needed per month, per line</li><li>Gap vs people we have now</li></ul></div><div class="arr">→</div>
+<div class="step"><div class="n">B4</div><div class="t">Daily production plan</div><ul><li>Sequence to cut job changes</li><li>Build stock ahead</li><li>Limits: pallets + storage</li><li>Flag days that will be short</li></ul></div>
+</div>
+<div class="out"><div class="o">📊 Manpower request per month (for management)</div><div class="o">🗓️ Daily plan + shortage alerts</div></div></div>
+</body></html>
