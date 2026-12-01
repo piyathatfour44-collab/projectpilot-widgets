@@ -16,10 +16,10 @@ h1{font-size:30px;margin:0 0 4px;letter-spacing:-.02em}.sub{color:#71717A;font-s
 .hand{display:flex;justify-content:center;margin:-4px 0 10px}.hand div{background:#FEF3C7;border:1px solid #FCD34D;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600}
 .loop{font-size:12.5px;color:#1E40AF;margin-top:8px}
 </style></head><body>
-<h1>Manpower Calculator – rough flow v0.1</h1>
+<h1>Manpower Calculator – rough flow v0.2</h1>
 <div class="sub">Two modules on one shared master. Module A answers “can this new model run, and how many people?”. Module B answers “how many people and what plan, month by month and day by day?”.</div>
 <div class="master"><b>MASTER DATA · set up once, updated over time</b><div class="chips">
-<div class="chip">🏭 Lines + capability (glass size, process)</div><div class="chip">⏱️ Standard cycle time / yield by part type</div>
+<div class="chip">🏭 Lines + capability (glass size, process)</div><div class="chip">📊 Yamazumi per model = the only source of CT</div><div class="chip">🔄 Model change steps = the only source of changeover time</div><div class="chip">⏱️ Yield by part type</div>
 <div class="chip">🧩 Work-step library (Prep · Injection · Assembly · Trimming)</div><div class="chip">👥 Shift pattern: 3 teams · 2 shifts · 4 on / 2 off</div>
 <div class="chip">📦 Pallets + storage area</div><div class="chip">📅 Calendar / holidays</div></div></div>
 
@@ -27,10 +27,10 @@ h1{font-size:30px;margin:0 0 4px;letter-spacing:-.02em}.sub{color:#71717A;font-s
 <div class="row">
 <div class="step"><div class="n">A1</div><div class="t">Input model</div><ul><li>Model, glass size</li><li>Parts: injection / assembly</li><li>Volume per month</li><li>First sample, mass start, trial dates</li></ul></div><div class="arr">→</div>
 <div class="step"><div class="n">A2</div><div class="t">Capability check</div><ul><li>Which lines can run this glass?</li><li>Result: ✅ / ❌ per line</li></ul></div><div class="arr">→</div>
-<div class="step"><div class="n">A3</div><div class="t">Estimate CT + yield</div><ul><li>From master (similar parts)</li><li>Or type in by hand if no data</li></ul></div><div class="arr">→</div>
+<div class="step"><div class="n">A3</div><div class="t">Yamazumi (estimate)</div><ul><li>Copy steps from a similar model, or type them</li><li>CT comes from the chart only</li><li>Yield: master or by hand</li></ul></div><div class="arr">→</div>
 <div class="step"><div class="n">A4</div><div class="t">Capacity check</div><ul><li>Load vs available hours per line</li><li>From mass start onward</li><li>Result: OK / short</li></ul></div><div class="arr">→</div>
 <div class="step"><div class="n">A5</div><div class="t">Manpower estimate</div><ul><li>People per shift by area</li><li>Prep · Injection · Assembly · Trimming</li><li>× 3 teams = headcount</li></ul></div><div class="arr">→</div>
-<div class="step"><div class="n">A6</div><div class="t">Actual after develop</div><ul><li>Enter real work steps + times</li><li>Auto split steps per person</li><li>Estimate vs actual</li></ul></div>
+<div class="step"><div class="n">A6</div><div class="t">Yamazumi (actual)</div><ul><li>Enter real work steps + times</li><li>Chart + CT rebuild by itself</li><li>Estimate vs actual</li></ul></div>
 </div>
 <div class="out"><div class="o">📄 Model estimate sheet</div><div class="o">✅ Go / ❌ No-go per line</div><div class="o">👥 Headcount per model</div></div>
 <div class="loop">↺ Actual results from A6 update the master, so the next estimate is more accurate.</div></div>
@@ -42,7 +42,7 @@ h1{font-size:30px;margin:0 0 4px;letter-spacing:-.02em}.sub{color:#71717A;font-s
 <div class="step"><div class="n">B1</div><div class="t">Forecast input</div><ul><li>Monthly forecast, 5 months ahead</li><li>Daily schedule for next month (end of month)</li></ul></div><div class="arr">→</div>
 <div class="step"><div class="n">B2</div><div class="t">Monthly capacity</div><ul><li>Load vs capacity per line, per month</li><li>Warn when a month is short</li></ul></div><div class="arr">→</div>
 <div class="step"><div class="n">B3</div><div class="t">Monthly manpower</div><ul><li>People needed per month, per line</li><li>Gap vs people we have now</li></ul></div><div class="arr">→</div>
-<div class="step"><div class="n">B4</div><div class="t">Daily production plan</div><ul><li>Sequence to cut job changes</li><li>Build stock ahead</li><li>Limits: pallets + storage</li><li>Flag days that will be short</li></ul></div>
+<div class="step"><div class="n">B4</div><div class="t">Daily production plan</div><ul><li>Sequence to cut job changes</li><li>Changeover time from Model change sheet</li><li>Build stock ahead</li><li>Limits: pallets + storage</li><li>Flag days that will be short</li></ul></div>
 </div>
 <div class="out"><div class="o">📊 Manpower request per month (for management)</div><div class="o">🗓️ Daily plan + shortage alerts</div></div></div>
 </body></html>
